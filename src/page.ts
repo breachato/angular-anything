@@ -887,6 +887,8 @@ export function capturePage(): PageCapture {
       let value = el.getAttribute(name)!;
       if (blazorAttribute(name, value)) continue;
       if (solid && name === 'data-hk' && solidHydrationKey.test(value)) continue;
+      // Svelte 4 server rendering marks static elements with data-svelte-h for hydration and never removes it.
+      if (svelte && name === 'data-svelte-h' && svelteClass.test(value)) continue;
       if (name === 'data-reactroot' && value === '' && reactRendered(el)) continue;
       if (reactFormAction(el, name, value)) continue;
       if (name === 'class') {
